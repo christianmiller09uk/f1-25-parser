@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@racehub-io/f1-telemetry-client": "^0.3.0"
+  }
+}

@@ -1,39 +1,58 @@
-
-
-<style>
-    body {
-        /* background: rgb(a.getr(), a.getg(), a.getb()); azure? */
-        background: azure;
-    }
-    h1 {
-        background: darkblue;
-    }
-</style>
+<!DOCTYPE html>
 <html>
-    <head> 
-        <title>page</title>
-    </head>
-    <h1> heading </h1>
+    <head>
+        <style>
+            body {
+                /* background: rgb(a.getr(), a.getg(), a.getb()); azure? */
+                background: var(--background-color2);
+            }
+            h1 {
+                background: var(--background-color2);
+                border: 2px solid black;
+                padding: 32px;
+            }
+            /* set to other element's name */
+            table, td, tr {
+                border: 2px solid black;
+                /* background: rgb(15, 74, 145); */
+                background-color: var(--background-color2);
+                /* background-color: rgb(255, random(), 0);  maybe try hsl?*/
+                /* background-color: hsl( 0, 50%, 50%); */
+                /* background: rgb(random() * 255, random() * 255, random() * 255); */
+            }
 
-</html>
+            
 
-<script>
-    let rgb1 = new rgb();
-    let rgb2 = new rgb();
-    let test = a.getr();
-    let r = 0;
-    let g = 0;
-    let b = 0;
+        </style>
+        
+    </head> 
+    <!-- "page" doesnt work-->
+    <body>
+        <!-- <title>page</title> -->
+        <h1>  </h1>
+        <table>
+        
+            <tr>
+                <td> cell 1 </td>
+                <td> cell 2 </td>
+            </tr>
+                <!-- <button> button 1 </button> -->
+                <!--came from autocorrect  -->
+        </table>
+        <script>
+        // let colour = Math.random() * 360;
+        // let saturation = Math.random() * 100;
+        // document.querySelector('body').style.setProperty('--background-color', `hsl(${colour}, 100%, 55%)`);
+        
+        let r = (Math.random() * 255).toFixed(0);
+        let g = (Math.random() * 255).toFixed(0);
+        let b = (Math.random() * 255).toFixed(0);
+        value = `rgb(${r}, ${g}, ${b})`;
+        document.querySelector('h1').style.setProperty('--background-color2', value);
+        document.querySelector('h1').textContent = value;
+        </script>
+    </body>
+ </html>
+<!-- python3 -m https.server 8000 -->
 
-class rgb {
-    constructor() {
-        this.r = Math.random() * 255;
-        this.g = Math.random() * 255;
-        this.b = Math.random() * 255;
-    }
-    getr() { return this.r; }
-    getg() { return this.g;}
-    getb() {return this.b}
-    
-}
-</script>
+<!-- <script src="Main.js">  -->

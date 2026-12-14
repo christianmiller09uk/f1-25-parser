@@ -1,0 +1,2 @@
+use imgaes for the bottom 6 pannels
+^ using <button> on those too

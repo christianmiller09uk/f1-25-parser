@@ -30,3 +30,6 @@ https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Add_JavaScript_to_your_
 
 cd /workspaces/f1-25-parser
 python3 -m http.server 8000
+
+https://www.qrcode-monkey.com/
+(to share via QR code)

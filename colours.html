@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                /* background: rgb(a.getr(), a.getg(), a.getb()); azure? */
+                background: #ffffff;
+            }
+            h1 {
+                background: var(--background-color-CORRECT);
+                border: 2px solid black;
+                padding: 16px;
+            }
+            /* set to other element's name */
+            table {
+                border-color: black;
+                border: 2px;
+                /* gap: 9rem; */
+                border-spacing: 4.5rem;
+            } 
+            td, tr {
+                border: 2px solid black;
+                padding-inline: 9rem;
+                border-spacing: 8rem;
+                padding-bottom: 7rem;
+                margin-inline: 2rem;
+                /* padding: 3rem; */
+                margin: .5rem;
+                /* switched to rem since px calculations took too much thought */
+                /* background: var(--background-color-SIDE); */
+            }
+
+            
+
+        </style>
+        
+    </head> 
+    <!-- "page" doesnt work-->
+    <body>
+        <!-- <title>page</title> -->
+        <h1>  title</h1>
+        <a href="index.html">link text</a>
+        <table>
+        
+            <tr>
+                <td style = "background: var(--background-color-SIDE2)"> cell 1 </td>
+                <td> cell 2 </td>
+                <td> cell 3 </td>
+            </tr>
+            <tr>
+                <td> cell 4 </td>
+                <td> cell 5 </td>
+                <td> cell 6 </td>
+            </tr>
+                <!-- <button> button 1 </button> -->
+                <!--came from autocorrect  -->
+        </table>
+        <script>
+            let r = -1;
+            let g = -1;
+            let b = -1;
+            class rgb {
+                constructor() {
+                    this.r = (Math.random() * 255).toFixed(0);
+                    this.g = (Math.random() * 255).toFixed(0);
+                    this.b = (Math.random() * 255).toFixed(0);
+                }
+                toString() {
+                    return `rgb(${this.r}, ${this.g}, ${this.b})`;
+                }
+            } 
+            let correct = new rgb();
+            // value = correct.toString();
+            // document.querySelector('h1').style.setProperty('--background-color-CORRECT', value);
+            // document.querySelector('h1').textContent = value;
+            
+            // let z = new rgb();
+            // value2 = z.toString();
+            // document.querySelector('body').style.setProperty('--background-color-SIDE', value2);
+            
+            document.querySelectorAll(`td`).array.forEach(element => {
+                
+            });
+            // let t = document.querySelectorAll(`td`).
+            
+            //make a random box selector
+
+            //make each box different colour, 
+            //forEach()?
+        </script>
+    </body>
+ </html>
+<!-- python3 -m https.server 8000 -->
+
+<!-- <script src="Main.js">  -->

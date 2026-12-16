@@ -4,10 +4,10 @@
         <style>
             body {
                 /* background: rgb(a.getr(), a.getg(), a.getb()); azure? */
-                background: #ffffff;
-            }
+                background: #657aa9; /*dark blue- #111827*/
+            }   
             h1 {
-                background: var(--background-color-CORRECT);
+                background: azure;
                 border: 2px solid black;
                 padding: 16px;
             }
@@ -38,12 +38,20 @@
     <!-- "page" doesnt work-->
     <body>
         <!-- <title>page</title> -->
-        <h1>  </h1>
+        <h1>  title </h1>
         <table>
         
             <tr>
-                <td style = "background: var(--background-color-SIDE2)"> cell 1 </td>
-                <td> cell 2 </td>
+                <td style = 'background: yellow'> 
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton">
+                        <a href="colours.html"> link text</a> 
+                    </button>
+                </td>
+                <td style = 'background: yellow'> 
+                    <!-- <button style = 'height: 60px' style = 'width : 600px' id = "clickButton2">
+                        <a href="game2.html"> link text2</a> 
+                    </button> -->
+                </td>
                 <td> cell 3 </td>
             </tr>
             <tr>
@@ -55,35 +63,14 @@
                 <!--came from autocorrect  -->
         </table>
         <script>
-            let r = -1;
-            let g = -1;
-            let b = -1;
-            class rgb {
-                constructor() {
-                    this.r = (Math.random() * 255).toFixed(0);
-                    this.g = (Math.random() * 255).toFixed(0);
-                    this.b = (Math.random() * 255).toFixed(0);
-                }
-                toString() {
-                    return `rgb(${this.r}, ${this.g}, ${this.b})`;
-                }
-            } 
-            let correct = new rgb();
-            value = correct.toString();
-            document.querySelector('h1').style.setProperty('--background-color-CORRECT', value);
-            document.querySelector('h1').textContent = value;
-
-            let z = new rgb();
-            value2 = z.toString();
-            document.querySelector('body').style.setProperty('--background-color-SIDE', value2);
-            
-
-            // let t = document.querySelectorAll(`td`).
-            
-            //make a random box selector
-
-            //make each box different colour, 
-            //forEach()?
+            const clickButton = document.getElementById("clickButton");
+            clickButton.onclick = function(){
+                window.location.href = "colours.html";
+            }
+            // const clickButton2 = document.getElementById("clickButton2");
+            // clickButton.onclick = function(){
+            //     window.location.href = "game2.html";
+            // }
         </script>
     </body>
  </html>

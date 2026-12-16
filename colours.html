@@ -38,12 +38,12 @@
     <!-- "page" doesnt work-->
     <body>
         <!-- <title>page</title> -->
-        <h1>  title</h1>
+        <h1 style = 'background-color: var(--background-color-CORRECT);'></h1>
         <a href="index.html">link text</a>
         <table>
         
             <tr>
-                <td style = "background: var(--background-color-SIDE2)"> cell 1 </td>
+                <td> cell 1 </td>
                 <td> cell 2 </td>
                 <td> cell 3 </td>
             </tr>
@@ -68,18 +68,36 @@
                 toString() {
                     return `rgb(${this.r}, ${this.g}, ${this.b})`;
                 }
-            } 
+            }  
+            // class colour extends rgb {
+            //     constructor(num, min, max) { // 150, vary by at LEAST 30, NO MORE than 50
+            //         let a = Math.random() * 256; // 170
+            //         const b = Math.abs(num - a);
+            //         if(min < num && num < max) {
+            //             return a;
+            //         }
+            //         toString() {
+            //             return a;
+            //         }
+            //     }
+            // }
             let correct = new rgb();
-            // value = correct.toString();
-            // document.querySelector('h1').style.setProperty('--background-color-CORRECT', value);
+
+            let correctNum = Math.random() * 5;
+            correctNum = Math.floor(correctNum);
+
+            //document.querySelector('h1').style.setProperty('--background-color-CORRECT', value);
             // document.querySelector('h1').textContent = value;
             
-            // let z = new rgb();
-            // value2 = z.toString();
-            // document.querySelector('body').style.setProperty('--background-color-SIDE', value2);
-            
-            document.querySelectorAll(`td`).array.forEach(element => {
-                
+            document.querySelectorAll(`td`).forEach((element, index) => {
+                if(index == correctNum) {
+                    element.style.backgroundColor = correct.toString();
+                    document.querySelector('h1').textContent = correct.toString();
+                    document.querySelector('h1').style.setProperty('--background-color-CORRECT', correct.toString());
+                    //aspect ratio???
+                } else {
+                    element.style.backgroundColor = new rgb().toString();
+                }
             });
             // let t = document.querySelectorAll(`td`).
             

@@ -61,31 +61,61 @@
             let b = -1;
             class rgb {
                 constructor() {
-                    this.r = (Math.random() * 255).toFixed(0);
-                    this.g = (Math.random() * 255).toFixed(0);
-                    this.b = (Math.random() * 255).toFixed(0);
+                    this.r = Math.floor(Math.random() * 255);
+                    this.g = Math.floor(Math.random() * 255);
+                    this.b = Math.floor(Math.random() * 255);
                 }
                 toString() {
                     return `rgb(${this.r}, ${this.g}, ${this.b})`;
                 }
             }  
-            // class colour extends rgb {
-            //     constructor(num, min, max) { // 150, vary by at LEAST 30, NO MORE than 50
-            //         let a = Math.random() * 256; // 170
-            //         const b = Math.abs(num - a);
-            //         if(min < num && num < max) {
-            //             return a;
-            //         }
-            //         toString() {
-            //             return a;
-            //         }
-            //     }
-            // }
+            class colour extends rgb {
+                constructor(cr, cg, cb, variablility) { // 150, vary by at LEAST 30, NO MORE than 50
+                    super();
+                    // let a = Math.random() * 256; // 170
+                    // const b = Math.abs(num - a);
+                    // if(Math.abs(variablility - a) < num && Math.abs(a - variablility) > a) {
+                    //     return a;
+                    // }
+                    // now();
+                    
+                }
+                repeat(num, variablility) {
+                    let v = true;
+                    let random = 256;
+                    // let b;
+                    let min;
+                    let max;
+                    (num + variablility) <= 256 ? max = num + variablility : max = 256; // 170 + 100
+                    (num - variablility) >= 0 ? min = num - variablility : min = 0;// 170 - 100
+                    while(!(random > max) && !(random < min)) {
+                        random = Math.floor(Math.random() * 256); // 170
+                        // (num + variablility) <= 256 ? max = num + variablility: max = 256; // 170 + 100
+                        // (num - variablility) >= 0 ? min = num - variablility: min = 0;// 170 - 100
+                        
+                        if(!(random <= min && random >= max)) {
+                            return random;
+                        }
+                    }
+                }
+                now(cr, cg, cb, variablility) {
+                    this.r = this.repeat(cr, variablility);
+                    this.g = this.repeat(cg, variablility);
+                    this.b = this.repeat(cb, variablility);
+                }
+                toString(cr, cg, cb, variablility) {
+                    this.now(cr, cg, cb, variablility);
+                    return `rgb(${this.r}, ${this.g}, ${this.b})`;
+                }
+                
+            }
             let correct = new rgb();
-
-            let correctNum = Math.random() * 5;
+            let correctNum = Math.random() * 6;
             correctNum = Math.floor(correctNum);
 
+
+            // let variable = Math.abs(Math.random() * 256 - correct)
+            // let otherColour = new color(correct, vaiable).now();
             //document.querySelector('h1').style.setProperty('--background-color-CORRECT', value);
             // document.querySelector('h1').textContent = value;
             
@@ -96,7 +126,11 @@
                     document.querySelector('h1').style.setProperty('--background-color-CORRECT', correct.toString());
                     //aspect ratio???
                 } else {
-                    element.style.backgroundColor = new rgb().toString();
+                    // let variable = Math.abs(Math.random() * 256 - correct);
+                    let variable = 150;
+                    let otherColour = new colour(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                    element.style.backgroundColor = new colour(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                    // element.querySelector('td').textContent = otherColour.toString();
                 }
             });
             // let t = document.querySelectorAll(`td`).

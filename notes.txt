@@ -33,3 +33,6 @@ python3 -m http.server 8000
 
 https://www.qrcode-monkey.com/
 (to share via QR code)
+
+https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button
+<button></button>

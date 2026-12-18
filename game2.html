@@ -7,13 +7,13 @@
                 background: #ffffff;
             }
             h1 {
-                background: lightblue;
+                background: darkslateblue;
                 border: 2px solid black;
                 padding: 16px;
             }
             /* set to other element's name */
             table {
-                border-color: black;
+                /* border-color: 2px solid black; */
                 border: 2px;
                 /* gap: 9rem; */
                 border-spacing: 4.5rem;
@@ -29,6 +29,9 @@
                 /* switched to rem since px calculations took too much thought */
                 /* background: var(--background-color-SIDE); */
             }
+            button {
+                border: 2px solid black;
+            }
 
             
 
@@ -38,39 +41,203 @@
     <!-- "page" doesnt work-->
     <body>
         <!-- <title>page</title> -->
-        <h1>  title</h1>
+        <h1></h1>
         <a href="index.html">link text</a>
         <table>
         
             <tr>
-                <td> cell 1 </td>
-                <td> cell 2 </td>
-                <td> cell 3 </td>
+                <td> 
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 1
+                    </button>
+                </td>
+                <td> 
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 2
+                    </button>
+                </td>
+                <td> 
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 3
+                    </button>
+                </td>
             </tr>
             <tr>
-                <td> cell 4 </td>
-                <td> cell 5 </td>
-                <td> cell 6 </td>
-            </tr>
-            <tr>
-                <td> cell 7 </td>
-                <td> cell 8 </td>
-                <td> cell 9 </td>
+                <td> 
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 4
+                    </button>
+                </td>
+                <td>
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 5
+                    </button>
+                </td>
+                <td>
+                    <button style = 'height: 60px' style = 'width : 600px' id = "clickButton" class = "test">
+                        cell 6
+                    </button>
+                </td>
             </tr>
                 <!-- <button> button 1 </button> -->
                 <!--came from autocorrect  -->
         </table>
+        <button class = "button" id = "next"> next </button>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         <script>
+            let r = -1;
+            let g = -1;
+            let b = -1;
+            class rgb {
+                constructor() {
+                    this.r = Math.floor(Math.random() * 256);
+                    this.g = Math.floor(Math.random() * 256);
+                    this.b = Math.floor(Math.random() * 256);
+                }
+                toString() {
+                    return `rgb(${this.r}, ${this.g}, ${this.b})`;
+                }
+            }  
+            class colour extends rgb {
+                constructor(cr, cg, cb, variablility) { // 150, vary by at LEAST 30, NO MORE than 50
+                    super();
+                    // let a = Math.random() * 256; // 170
+                    // const b = Math.abs(num - a);
+                    // if(Math.abs(variablility - a) < num && Math.abs(a - variablility) > a) {
+                    //     return a;
+                    // }
+                    // now();
+                    
+                }
+                repeat(num, variablility) {
+                    let v = true;
+                    let random = Math.floor(Math.random() * 256);
+                    // let b;
+                    let min;
+                    let max;
+                    (num + variablility) <= 256 ? max = num + variablility : max = 256; // 170 + 100
+                    (num - variablility) >= 0 ? min = num - variablility : min = 0;// 170 - 100
+                    while((random <= max) && (random >= min)) {
+                        
+                        // (num + variablility) <= 256 ? max = num + variablility: max = 256; // 170 + 100
+                        // (num - variablility) >= 0 ? min = num - variablility: min = 0;// 170 - 100
+                        
+                        
+                        random = Math.floor(Math.random() * 256); // 170
+                    }
+                    return random;
+                }
+                now(cr, cg, cb, variablility) {
+                    this.r = this.repeat(cr, variablility);
+                    this.g = this.repeat(cg, variablility);
+                    this.b = this.repeat(cb, variablility);
+                }
+                toString(cr, cg, cb, variablility) {
+                    this.now(cr, cg, cb, variablility);
+                    return `rgb(${this.r}, ${this.g}, ${this.b})`;
+                }
+            } class close extends colour {
+                constructor(cr, cg, cb, variablility) {
+                    super();
+                }
+                repeat(num, variablility) {
+                    // let v = true;
+                    let random = Math.floor(Math.random() * 256);
+                    // let b;
+                    let min;
+                    let max;
+                    (num + variablility) <= 256 ? max = num + variablility : max = 256; // 170 + 100
+                    (num - variablility) >= 0 ? min = num - variablility : min = 0;// 170 - 100
+                    while((random >= max) || (random <= min)) {
+                        
+                        // (num + variablility) <= 256 ? max = num + variablility: max = 256; // 170 + 100
+                        // (num - variablility) >= 0 ? min = num - variablility: min = 0;// 170 - 100
+                        
+                        
+                        random = Math.floor(Math.random() * 256); // 170
+                    }
+                    return random;
+                }
 
+            }
+            let correct = new rgb();
+            let correctNum = Math.random() * 6;
+            correctNum = Math.floor(correctNum);
+            let similar1 = Math.floor(Math.random() * 6);
+            let similar2 = Math.floor(Math.random() * 6);
+            while(correctNum === similar1) {similar1 = Math.floor(Math.random() * 6);}
+            while(correctNum === similar2 || similar1 === similar2) {similar2 = Math.floor(Math.random() * 6);}
+            
+            
+            document.querySelectorAll(`td`).forEach((element, index) => {
+                if(index == correctNum) {
+                    element.style.backgroundColor = correct.toString();
+                    document.querySelector('h1').textContent = correct.toString()
+                    //  + " , with correct box: " + (correctNum + 69)
+                    ; 
+                    //since index is 0-5, not 1-6
+                    
+                } else if(index == similar1 || index == similar2){
+                    // let variable = Math.abs(Math.random() * 256 - correct);
+                    let variable = 100; // needs to be WITHIN 100
+                    // let otherColour = new close(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                    element.style.backgroundColor = new close(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                    // element.querySelector('td').textContent = otherColour.toString();
+                } else {
+                    let variable = 80; //  CANT be within 80
+                    let otherColour = new colour(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                    element.style.backgroundColor = new colour(correct.r, correct.g, correct.b, variable).toString(correct.r, correct.g, correct.b, variable);
+                }
+            });
+            document.querySelectorAll(`.test`).forEach((element, index) => {
+                if(index == correctNum) {
+                    // const clickButton = document.getElementById("button");
+                    element.onclick = function() {
+                        document.body.style.backgroundColor = "green";
+                    }
+                } else {
+                    // const clickButton = document.getElementById("button");
+                    element.onclick = function() {
+                        document.body.style.backgroundColor = "red";
+                    }
+                }
+            });
+            
+            const button = document.getElementById("next");
+            button.onclick = function() {
+                button.style.backgroundColor = "orange";
+                location.reload();
+            }
             // let t = document.querySelectorAll(`td`).
             
             //make a random box selector
 
             //make each box different colour, 
             //forEach()?
-            document.querySelectorAll(`td`).array.forEach(element => {
-                
-            });
         </script>
     </body>
  </html>

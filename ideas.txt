@@ -1,2 +1,2 @@
-use imgaes for the bottom 6 pannels
-^ using <button> on those too
+instead of refreshing page, get new colour and make streaks,
+and also add 
